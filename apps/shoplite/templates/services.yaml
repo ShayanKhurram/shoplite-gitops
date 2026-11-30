@@ -25,6 +25,10 @@ spec:
   replicas: {{ $svc.replicas }}
   {{- end }}
   revisionHistoryLimit: 10
+  {{- with $svc.strategy }}
+  strategy:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
   selector:
     matchLabels: {app: {{ $name }}}
   template:

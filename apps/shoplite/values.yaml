@@ -9,6 +9,8 @@ services:
     image:
       tag: "1.0.1"
     readinessPath: /readyz
+    # The gateway is replaced as a whole, so two versions never serve at the same time.
+    strategy: {type: Recreate}
     config:
       RATE_LIMIT_RPS: "300"
       RATE_LIMIT_BURST: "600"
@@ -53,7 +55,7 @@ services:
       REDIS_HOST: redis
       REDIS_TIMEOUT_MS: "500"
       CACHE_TTL_S: "30"
-      LEAK_MB_PER_MIN: "0"
+      AUDIT_BUFFER_MB_PER_MIN: "0"
     secretEnv:
       - {name: DB_PASSWORD, secret: postgres-credentials, key: password}
     resources:
