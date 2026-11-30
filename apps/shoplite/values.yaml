@@ -8,7 +8,7 @@ services:
     namespace: shop
     image:
       tag: "1.0.1"
-    readinessPath: /readyz
+    readinessPath: /health/ready
     # The gateway is replaced as a whole, so two versions never serve at the same time.
     strategy: {type: Recreate}
     config:
