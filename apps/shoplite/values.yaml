@@ -37,8 +37,8 @@ services:
     secretEnv:
       - {name: DB_PASSWORD, secret: postgres-credentials, key: password}
     resources:
-      requests: {cpu: 300m, memory: 64Mi}
-      limits: {cpu: 500m, memory: 64Mi}
+      requests: {cpu: 300m, memory: 128Mi}
+      limits: {cpu: 500m, memory: 512Mi}
     autoscaling:
       minReplicas: 1
       maxReplicas: 3
