@@ -18,7 +18,8 @@ services:
     resources:
       # The autoscaler adds pods above 70% of this, so it sits well clear of normal use.
       requests: {cpu: 300m, memory: 128Mi}
-      limits: {cpu: 500m, memory: 256Mi}
+      # Room to stay healthy under a burst larger than the autoscaler can serve.
+      limits: {cpu: "1", memory: 256Mi}
     autoscaling:
       minReplicas: 1
       maxReplicas: 3
