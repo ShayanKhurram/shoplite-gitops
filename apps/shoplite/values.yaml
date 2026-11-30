@@ -30,7 +30,7 @@ services:
     readinessPath: /readyz
     config:
       DB_HOST: postgres
-      DB_POOL_SIZE: "1"
+      DB_POOL_SIZE: "20"
       DB_POOL_TIMEOUT_S: "2"
       ORDER_RETENTION_MINUTES: "30"
     secretEnv:
