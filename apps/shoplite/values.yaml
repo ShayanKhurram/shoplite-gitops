@@ -16,7 +16,8 @@ services:
       RATE_LIMIT_BURST: "600"
       UPSTREAM_TIMEOUT_S: "10"
     resources:
-      requests: {cpu: 200m, memory: 128Mi}
+      # The autoscaler adds pods above 70% of this, so it sits well clear of normal use.
+      requests: {cpu: 300m, memory: 128Mi}
       limits: {cpu: 500m, memory: 256Mi}
     autoscaling:
       minReplicas: 1
@@ -36,7 +37,7 @@ services:
     secretEnv:
       - {name: DB_PASSWORD, secret: postgres-credentials, key: password}
     resources:
-      requests: {cpu: 200m, memory: 128Mi}
+      requests: {cpu: 300m, memory: 128Mi}
       limits: {cpu: 500m, memory: 512Mi}
     autoscaling:
       minReplicas: 1
