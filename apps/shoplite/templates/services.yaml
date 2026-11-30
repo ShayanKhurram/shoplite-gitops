@@ -32,7 +32,7 @@ spec:
       labels: {app: {{ $name }}, app.kubernetes.io/part-of: shoplite}
       annotations:
         # Rolls the pods when configuration changes.
-        checksum/config: {{ toJson $svc.config | sha256sum }}
+        checksum/config: {{ list $svc.config $.Values.otelEndpoint | toJson | sha256sum }}
         prometheus.io/scrape: "true"
         prometheus.io/port: "8000"
     spec:
