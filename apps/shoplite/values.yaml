@@ -7,7 +7,7 @@ services:
   gateway:
     namespace: shop
     image:
-      tag: "1.0.0"
+      tag: "1.0.1"
     readinessPath: /readyz
     config:
       RATE_LIMIT_RPS: "300"
