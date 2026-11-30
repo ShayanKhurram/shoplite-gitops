@@ -37,6 +37,9 @@ spec:
       containers:
         - name: postgres
           image: {{ .Values.postgres.image }}
+          {{- with .Values.postgres.args }}
+          args: {{- toYaml . | nindent 12 }}
+          {{- end }}
           ports:
             - {name: postgres, containerPort: 5432}
           env:

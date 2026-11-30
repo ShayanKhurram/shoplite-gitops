@@ -1,3 +1,7 @@
 # k3d: images come from the cluster's local registry.
 registry: aisre-registry:5000/shoplite
 otelEndpoint: http://otel-collector.observability:4318
+# Demo data on a shared laptop disk: commits do not wait for the disk, so a slow flush
+# does not stall every request. A crash could lose the last fraction of a second.
+postgres:
+  args: ["-c", "synchronous_commit=off"]
