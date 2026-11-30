@@ -37,6 +37,9 @@ spec:
         prometheus.io/port: "8000"
     spec:
       automountServiceAccountToken: false
+      # Otherwise Kubernetes injects variables such as REDIS_PORT=tcp://... for every
+      # Service, which collide with the application's own settings.
+      enableServiceLinks: false
       securityContext:
         runAsNonRoot: true
         runAsUser: 10001
